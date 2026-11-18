@@ -47,17 +47,25 @@ PYTHONPATH=. .venv/bin/python experiments/imu_stimulus/run.py --rpm 1 --bridge 1
 ```
 
 `--bridge` paces the run in real time, so each tick sends one 50-byte Sample
-frame. Basilisk is participant 252 and sends to device 1 (`--device-address`).
+frame. Basilisk is participant 252 and sends to device 1 (`--device-address`;
+0 is the general call, which every device accepts and any device may answer).
 It sends `GetStatus` before the first tick and after the last, then logs every
 frame the device returns, decoded by the protocol codec. The log goes to the
-console and to `bridge.log`; `summary.txt` keeps both status replies.
+console and to `bridge.log`; `summary.txt` keeps both status replies. A status
+reply counts only when the result log with that request's ID arrives, so a
+late answer to an earlier request is never reported as the current one.
 
-Read the device status like this:
+After the last tick the run compares the two status replies and logs one
+`[confirm]` line, also saved as `MPU6050 confirmation:` in `summary.txt`:
 
-- `rejected_samples` and `rx_errors` unchanged: the emulator decoded and
-  accepted every Basilisk sample.
-- `sample_present=1 active_sample=N`: the emulator served sample `N` on I2C.
-  A received sample stays pending until the OBC starts a burst read, so this
-  shows only with the OBC wired to the emulator. With an OBC reading, each
-  `log i2c_transaction ... served_sample=N` line names the Basilisk sample
-  behind that read.
+| Line | Meaning |
+|---|---|
+| `CONFIRMED: … received N Basilisk IMU samples with 0 rejected and 0 receive errors; no I2C read yet …` | The emulator decoded every sample without rejecting one. No I2C master has read it yet. |
+| `CONFIRMED: … ; it is serving Basilisk sample N on I2C` | As above, and an I2C burst read (the OBC) has taken Basilisk sample `N` into the MPU6050 registers. |
+| `FAILED: … rejected R of N Basilisk IMU samples and had E receive errors` | `rejected_samples` or `rx_errors` rose during the run. |
+| `NOT CONFIRMED: … did not answer GetStatus before/after the run` | No reply: check the bridge's `devices` entry, the UART wiring and the firmware. |
+
+A received sample stays pending until the OBC starts a burst read, so the
+"serving" form appears only with the OBC wired to the emulator. With an OBC
+reading, each `log i2c_transaction ... served_sample=N` line also names the
+Basilisk sample behind that read.

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
+from perovsat.bridge import BridgeUnavailable
 from perovsat.imu import RAD_S_PER_RPM
 from perovsat.simulation import PerovSatSimulation, RunConfig
 
@@ -40,7 +41,12 @@ def main():
         realtime=args.realtime or args.bridge is not None,
         output_dir=Path(__file__).resolve().parent / "output",
     ))
-    sim.run()
+    try:
+        sim.run()
+    except BridgeUnavailable as exc:
+        raise SystemExit(
+            f"{exc}\nStart the HITL bridge first (python -m hitl_bridge bridge.yaml) "
+            f"so it listens on {args.bridge}, then run this again.") from None
     print(f"IMU stimulus: {sim.imu.emitted} samples -> {sim.imu.path}")
 
     rows = np.loadtxt(sim.imu.path, ndmin=2)

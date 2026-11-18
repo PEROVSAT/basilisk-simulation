@@ -71,6 +71,10 @@ class Deframer:
             del buffer[:length + 4]
 
 
+class BridgeUnavailable(RuntimeError):
+    """Nothing accepted the TCP connection at the bridge address."""
+
+
 class BridgeLink:
     """Send frames to the bridge; a reader thread hands every received frame to ``on_frame``."""
 
@@ -80,7 +84,8 @@ class BridgeLink:
         try:
             self._sock = socket.create_connection((host, port), connect_timeout_s)
         except OSError as exc:
-            raise RuntimeError(f"Could not connect to HITL bridge at {address}: {exc}") from exc
+            raise BridgeUnavailable(
+                f"Could not connect to the HITL bridge at {address}: {exc}") from exc
         self._sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         self._sock.settimeout(None)
         self.address = address

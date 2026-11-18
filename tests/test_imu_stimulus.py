@@ -58,14 +58,28 @@ def _log_frame(source, destination, kind, body):
             + bytes((3, kind)) + body)
 
 
-class FakeBridge:
-    """TCP listener that records frames and answers GetStatus as device 1."""
+def _status_body(active_sample, present=True, rejected=0, rx_errors=0):
+    # flags, active sample, transactions, dropped, rejected, rx_errors
+    return struct.pack("<HIIIII", 1 if present else 0, active_sample, 0, 0, rejected, rx_errors)
 
-    def __init__(self):
+
+class FakeBridge:
+    """TCP listener that records frames and answers GetStatus as device 1.
+
+    Replies in the firmware's order: status log, then result log. With
+    ``late_reply``, each answer after the first is preceded by a stale
+    status/result pair belonging to the previous request. ``statuses`` maps a
+    request ID to its status body; ``silent`` never answers.
+    """
+
+    def __init__(self, late_reply=False, statuses=None, silent=False):
         from perovsat.bridge import Deframer, encode_envelope
 
         self._encode = encode_envelope
         self._deframer = Deframer()
+        self.late_reply = late_reply
+        self.statuses = statuses or {}
+        self.silent = silent
         self.frames = []
         self.server = socket.create_server(("127.0.0.1", 0))
         self.address = f"127.0.0.1:{self.server.getsockname()[1]}"
@@ -78,13 +92,19 @@ class FakeBridge:
             while data := conn.recv(4096):
                 for frame in self._deframer.push(data):
                     self.frames.append(frame)
-                    if frame[19] == 1 and frame[20] == 2:  # Command/GetStatus
-                        request = frame[21:25]
+                    if frame[19] == 1 and frame[20] == 2 and not self.silent:  # GetStatus
+                        request_id = int.from_bytes(frame[21:25], "little")
                         source = frame[2]
-                        result = request + bytes((2, 1))
-                        status = struct.pack("<HIIIII", 1, 7, 0, 0, 0, 0)
-                        for reply in (_log_frame(1, source, 3, result),
-                                      _log_frame(1, source, 4, status)):
+                        replies = []
+                        if self.late_reply and request_id > 1:
+                            stale = (request_id - 1).to_bytes(4, "little") + bytes((2, 1))
+                            replies += [_log_frame(1, source, 4, _status_body(999)),
+                                        _log_frame(1, source, 3, stale)]
+                        result = frame[21:25] + bytes((2, 1))
+                        status = self.statuses.get(request_id, _status_body(7))
+                        replies += [_log_frame(1, source, 4, status),
+                                    _log_frame(1, source, 3, result)]
+                        for reply in replies:
                             conn.sendall(self._encode(reply))
 
     def close(self):
@@ -179,6 +199,64 @@ class ImuStimulusTests(unittest.TestCase):
         self.assertIn("Device status after: src=1 dst=252 log status sample_present=1 "
                       "clock_corrected=0 active_sample=7", summary)
         self.assertIn("log result request=2 command=2 status=1", bridge_log)
+
+    def _bridge_summary(self, bridge, **kwargs):
+        try:
+            with tempfile.TemporaryDirectory() as directory:
+                self._run(directory, imu_bridge=bridge.address, **kwargs)
+                return Path(directory, "summary.txt").read_text()
+        finally:
+            bridge.close()
+
+    def test_missing_bridge_fails_clearly_before_basilisk_starts(self):
+        from perovsat.bridge import BridgeUnavailable
+
+        with socket.create_server(("127.0.0.1", 0)) as probe:
+            address = f"127.0.0.1:{probe.getsockname()[1]}"
+        # The port is now closed, so nothing accepts the connection.
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(BridgeUnavailable, "Could not connect to the HITL bridge"):
+                self._run(directory, imu_bridge=address)
+
+    def test_general_call_destination_still_logs_device_replies(self):
+        summary = self._bridge_summary(FakeBridge(), imu_destination=0)
+        self.assertIn("Device status before: src=1 dst=252 log status", summary)
+        self.assertIn("Device status after: src=1 dst=252 log status", summary)
+
+    def _confirmation(self, summary):
+        return next(line for line in summary.splitlines()
+                    if line.startswith("MPU6050 confirmation:"))
+
+    def test_confirms_receipt_without_i2c_read(self):
+        no_sample = _status_body(0xFFFFFFFF, present=False)
+        line = self._confirmation(self._bridge_summary(
+            FakeBridge(statuses={1: no_sample, 2: no_sample})))
+        self.assertIn("CONFIRMED: MPU6050 emulator (device 1) received 21 Basilisk IMU "
+                      "samples with 0 rejected and 0 receive errors; no I2C read yet", line)
+
+    def test_confirms_sample_served_on_i2c(self):
+        line = self._confirmation(self._bridge_summary(FakeBridge(statuses={
+            1: _status_body(0xFFFFFFFF, present=False), 2: _status_body(20)})))
+        self.assertIn("CONFIRMED:", line)
+        self.assertIn("serving Basilisk sample 20 on I2C", line)
+
+    def test_rejected_samples_fail_confirmation(self):
+        line = self._confirmation(self._bridge_summary(FakeBridge(statuses={
+            1: _status_body(7, rejected=3), 2: _status_body(7, rejected=5, rx_errors=1)})))
+        self.assertIn("FAILED: MPU6050 emulator (device 1) rejected 2 of 21 Basilisk IMU "
+                      "samples and had 1 receive errors", line)
+
+    def test_silent_device_is_not_confirmed(self):
+        line = self._confirmation(self._bridge_summary(FakeBridge(silent=True)))
+        self.assertIn("NOT CONFIRMED: MPU6050 emulator (device 1) did not answer GetStatus "
+                      "before the run", line)
+
+    def test_late_reply_to_previous_request_is_not_taken(self):
+        summary = self._bridge_summary(FakeBridge(late_reply=True))
+        after = next(line for line in summary.splitlines()
+                     if line.startswith("Device status after:"))
+        self.assertIn("active_sample=7 ", after)
+        self.assertNotIn("active_sample=999", after)
 
     def test_emitter_does_not_change_physics(self):
         with tempfile.TemporaryDirectory() as directory:
