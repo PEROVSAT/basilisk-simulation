@@ -1,0 +1,9 @@
+{
+  "status": "UNVERIFIED DESIGN ASSUMPTIONS, not hardware measurements",
+  "units": {"Bs": "T", "Br": "T", "Hc": "A/m", "M0": "A/m"},
+  "z": {"Bs": 0.75, "Br": 0.001, "Hc": 5.0, "M0": 0.0},
+  "xy": {"Bs": 0.75, "Br": 0.003, "Hc": 15.0, "M0": 0.0},
+  "length_m": 0.095,
+  "diameter_m": 0.002,
+  "dipole_body_Am2": [0.0, 0.0, 0.15]
+}

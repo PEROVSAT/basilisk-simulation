@@ -15,8 +15,9 @@
 /*! @brief Hysteresis-rod StateEffector using the Flatley–Henretty model
  *         in the Burton AAS 12-169 S-substitution form (p=2, q0=0).
  *
- *  Material parameters (Bs, Br, Hc) are *effective as-installed* values that
- *  already fold in rod L/D demagnetization. The ODE state is the substituted
+ *  Material parameters (Bs, Br, Hc) must represent effective as-installed
+ *  values including demagnetization; configured values need calibration.
+ *  The ODE state is the substituted
  *  flux variable S = tan(π B / (2 Bs)).
  */
 class HysteresisRods : public SysModel, public StateEffector {

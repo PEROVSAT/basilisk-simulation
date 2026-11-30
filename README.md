@@ -21,6 +21,7 @@ magnet and hysteresis rods.
 | [Missions](docs/mission.md) | Three-day runs, segmented telemetry, stopping and validation |
 | [HITL IMU](docs/hitl-imu.md) | Protocol IMU sample, sending it to the FlatSat bridge |
 | [Rod model](ExternalModules/hysteresisRods/README.md) | Hysteresis equations and parameters |
+| [Magnetic validation](docs/magnetic-validation.md) | Independent references, test results, physical uncertainties and reproduction commands |
 
 ## Quick start
 

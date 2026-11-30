@@ -1,0 +1,8 @@
+[
+  {"name": "zero", "field_T": [0, 0, 0], "torque_Nm": [0, 0, 0]},
+  {"name": "parallel", "field_T": [0, 0, 0.00003], "torque_Nm": [0, 0, 0]},
+  {"name": "antiparallel", "field_T": [0, 0, -0.00003], "torque_Nm": [0, 0, 0]},
+  {"name": "perpendicular", "field_T": [0.00003, 0, 0], "torque_Nm": [0, 0.0000045, 0]},
+  {"name": "reversed", "field_T": [-0.00003, 0, 0], "torque_Nm": [0, -0.0000045, 0]},
+  {"name": "arbitrary", "field_T": [0.00002, -0.00003, 0.00004], "torque_Nm": [0.0000045, 0.000003, 0]}
+]

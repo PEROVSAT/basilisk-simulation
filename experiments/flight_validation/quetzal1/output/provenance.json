@@ -1,0 +1,21 @@
+{
+  "run_utc": "2026-11-16T21:37:19.216297+00:00",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "dataset_commit": "86b512f52cad6cba850f63cd46f4dbb03ded93c3",
+  "extracted_csv_sha256": "e80661196dacb4491e5443cb346a3d7126e0344502b19e925d285acbb6a403a7",
+  "source_manifest_sha256": "c4426a5b739cd35fc34fff00783646f38f031d973aba585b34642cd58f03020a",
+  "script_sha256": {
+    "fetch_sources.py": "e595ef09e3eed90bd9f47d3439b98d3cc4875c79d229fc28eb4ad959b2bd993c",
+    "inspect_source.py": "4fc1716ec5acda6c9fbe9a34eea37180535478b2a7b6e58204cba63f17c24eff",
+    "run.py": "6295844d0c1d7c7ee55ae219666b9b894434c755354579337fe604e1fa640f59"
+  },
+  "parameters_sha256": "bbcf6819fd7491396a46619a372201821d4b5badc49c4b9b2e1a0888846208ad",
+  "command": [
+    "G:\\basilisk-simulation\\experiments\\flight_validation\\quetzal1\\run.py",
+    "--cached"
+  ],
+  "scope": "Data qualification only; no simulation, parameter fitting, or interpolation through gaps"
+}

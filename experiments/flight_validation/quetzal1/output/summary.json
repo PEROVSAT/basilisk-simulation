@@ -1,0 +1,103 @@
+{
+  "total_rows": 75994,
+  "first_utc": "2020-04-28T16:43:55+00:00",
+  "last_utc": "2020-11-21T20:20:37+00:00",
+  "invalid_timestamps": 0,
+  "duplicate_records": 0,
+  "conflicting_timestamps": 0,
+  "early_rows": 2840,
+  "early_usable_gyro": 2840,
+  "early_near_zero_mag": 1630,
+  "early_near_zero_mag_fraction": 0.573943661971831,
+  "early_missing_gyro": 0,
+  "early_rail_rows": 0,
+  "first_observation_delay_seconds": 5017.0,
+  "early_gap_seconds": {
+    "median": 10.0,
+    "p90": 50.0,
+    "maximum": 88874.0
+  },
+  "largest_early_gap": {
+    "start": "2020-04-30T04:15:33+00:00",
+    "end": "2020-05-01T04:56:47+00:00"
+  },
+  "quantization_step_deg_s": 0.7843137254901961,
+  "quantization_max_rounding_error_deg_s": 4.901960784486903e-05,
+  "off_grid_values": 0,
+  "total_gyro_rail_rows": 0,
+  "early_status_counts": {
+    "83": 2840
+  },
+  "early_flag_counts": {
+    "15": 2840
+  },
+  "early_payload_enable_counts": {
+    "0": 2840
+  },
+  "ecef_to_eci_position_norm_ratio": [
+    999.9999816532343,
+    1000.0000179200066
+  ],
+  "windows": {
+    "first_day": {
+      "n": 205,
+      "minimum": {
+        "gyro_X": -23.9216,
+        "gyro_Y": -23.1373,
+        "gyro_Z": -20.0
+      },
+      "maximum": {
+        "gyro_X": 19.2157,
+        "gyro_Y": 21.5686,
+        "gyro_Z": 17.6471
+      },
+      "median": {
+        "gyro_X": 3.5294,
+        "gyro_Y": -3.5294,
+        "gyro_Z": 4.3137
+      },
+      "median_speed_deg_s": 19.319463863420225,
+      "median_energy_proxy_J": 0.00010127235393775226
+    },
+    "day_6_to_7": {
+      "n": 110,
+      "minimum": {
+        "gyro_X": -2.7451,
+        "gyro_Y": -3.5294,
+        "gyro_Z": 2.7451
+      },
+      "maximum": {
+        "gyro_X": 1.1765,
+        "gyro_Y": 1.1765,
+        "gyro_Z": 3.5294
+      },
+      "median": {
+        "gyro_X": -0.3922,
+        "gyro_Y": -1.1765,
+        "gyro_Z": 2.7451
+      },
+      "median_speed_deg_s": 3.572727875150796,
+      "median_energy_proxy_J": 3.2413779247653256e-06
+    },
+    "second_week": {
+      "n": 1136,
+      "minimum": {
+        "gyro_X": -2.7451,
+        "gyro_Y": -2.7451,
+        "gyro_Z": 2.7451
+      },
+      "maximum": {
+        "gyro_X": 1.1765,
+        "gyro_Y": 0.3922,
+        "gyro_Z": 4.3137
+      },
+      "median": {
+        "gyro_X": -0.3922,
+        "gyro_Y": -1.1765,
+        "gyro_Z": 3.5294
+      },
+      "median_speed_deg_s": 4.056503647231197,
+      "median_energy_proxy_J": 4.182973736264058e-06
+    }
+  }
+}

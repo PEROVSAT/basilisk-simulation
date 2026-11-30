@@ -1,0 +1,73 @@
+test_average_load (test_config_and_logs.ConfigurationTests.test_average_load) ... ok
+test_invalid_values (test_config_and_logs.ConfigurationTests.test_invalid_values) ... ok
+test_run_config_rejects_invalid_parameters (test_config_and_logs.ConfigurationTests.test_run_config_rejects_invalid_parameters) ... ok
+test_run_config_revalidation (test_config_and_logs.ConfigurationTests.test_run_config_revalidation) ... ok
+test_vehicle_defaults (test_config_and_logs.ConfigurationTests.test_vehicle_defaults) ... ok
+test_missing_field_is_error (test_config_and_logs.LoggingTests.test_missing_field_is_error) ... ok
+test_nonfinite_samples_are_error (test_config_and_logs.LoggingTests.test_nonfinite_samples_are_error) ... ok
+test_power_signs_and_soc (test_config_and_logs.LoggingTests.test_power_signs_and_soc) ... ok
+test_sample_mismatch_is_error (test_config_and_logs.LoggingTests.test_sample_mismatch_is_error) ... ok
+test_timestamp_mismatch_is_error (test_config_and_logs.LoggingTests.test_timestamp_mismatch_is_error) ... ok
+test_known_geometry_eclipse_and_relative_sun_position (test_face_illumination.FaceIlluminationTests.test_known_geometry_eclipse_and_relative_sun_position) ... skipped 'Basilisk is not installed'
+test_random_timesteps_against_geometry_and_native_panels (test_face_illumination.FaceIlluminationTests.test_random_timesteps_against_geometry_and_native_panels) ... skipped 'Basilisk is not installed'
+test_crc_and_envelope_match_hitl_bridge (test_imu_stimulus.BridgeEnvelopeTests.test_crc_and_envelope_match_hitl_bridge) ... ok
+test_bridge_and_address_validation (test_imu_stimulus.ImuConfigTests.test_bridge_and_address_validation) ... ok
+test_print_every_validation (test_imu_stimulus.ImuConfigTests.test_print_every_validation) ... ok
+test_emitter_does_not_change_physics (test_imu_stimulus.ImuStimulusTests.test_emitter_does_not_change_physics) ... skipped 'Basilisk is not installed'
+test_first_sample_has_no_nan_specific_force (test_imu_stimulus.ImuStimulusTests.test_first_sample_has_no_nan_specific_force) ... skipped 'Basilisk is not installed'
+test_log_matches_body_rate_and_sequence_increments (test_imu_stimulus.ImuStimulusTests.test_log_matches_body_rate_and_sequence_increments) ... skipped 'Basilisk is not installed'
+test_protocol_sample_is_filled_completely (test_imu_stimulus.ImuStimulusTests.test_protocol_sample_is_filled_completely) ... skipped 'Basilisk is not installed'
+test_samples_are_sent_to_bridge_and_status_logged (test_imu_stimulus.ImuStimulusTests.test_samples_are_sent_to_bridge_and_status_logged) ... skipped 'Basilisk is not installed'
+test_unlinked_reader_fails_on_reset (test_imu_stimulus.ImuStimulusTests.test_unlinked_reader_fails_on_reset) ... skipped 'Basilisk is not installed'
+test_defaults (test_mission.MissionConfigTests.test_defaults) ... ok
+test_invalid_timing (test_mission.MissionConfigTests.test_invalid_timing) ... ok
+test_cli_sigterm_preserves_partial_results (test_mission.MissionTests.test_cli_sigterm_preserves_partial_results) ... skipped 'Basilisk is not installed'
+test_execution_failure_preserves_saved_segments (test_mission.MissionTests.test_execution_failure_preserves_saved_segments) ... skipped 'Basilisk is not installed'
+test_existing_directory_is_preserved (test_mission.MissionTests.test_existing_directory_is_preserved) ... skipped 'Basilisk is not installed'
+test_final_partial_segment_and_saved_validation (test_mission.MissionTests.test_final_partial_segment_and_saved_validation) ... skipped 'Basilisk is not installed'
+test_fractional_endpoint_uses_nanosecond_precision (test_mission.MissionTests.test_fractional_endpoint_uses_nanosecond_precision) ... skipped 'Basilisk is not installed'
+test_graceful_stop_saves_partial_results (test_mission.MissionTests.test_graceful_stop_saves_partial_results) ... skipped 'Basilisk is not installed'
+test_mission_with_imu_and_vizard_closes_emitter (test_mission.MissionTests.test_mission_with_imu_and_vizard_closes_emitter) ... skipped 'Basilisk is not installed'
+test_paced_runs_keep_clock_across_segments (test_mission.MissionTests.test_paced_runs_keep_clock_across_segments) ... skipped 'Basilisk is not installed'
+test_segmented_matches_one_shot (test_mission.MissionTests.test_segmented_matches_one_shot) ... skipped 'Basilisk is not installed'
+test_write_failure_preserves_prior_segments (test_mission.MissionTests.test_write_failure_preserves_prior_segments) ... skipped 'Basilisk is not installed'
+test_interrupt_preserves_summary (test_realtime.RealtimeTests.test_interrupt_preserves_summary) ... skipped 'Basilisk is not installed'
+test_live_wait_precedes_initialization_and_handles_failure (test_realtime.RealtimeTests.test_live_wait_precedes_initialization_and_handles_failure) ... skipped 'Basilisk is not installed'
+test_nonlive_does_not_wait (test_realtime.RealtimeTests.test_nonlive_does_not_wait) ... skipped 'Basilisk is not installed'
+test_overrun_warn_and_stop (test_realtime.RealtimeTests.test_overrun_warn_and_stop) ... skipped 'Basilisk is not installed'
+test_pacing_preserves_physics (test_realtime.RealtimeTests.test_pacing_preserves_physics) ... skipped 'Basilisk is not installed'
+test_vizard_modes (test_realtime.RealtimeTests.test_vizard_modes) ... skipped 'Basilisk is not installed'
+test_user_face_mapping_through_viewer_rotation (test_simulation.ModelOrientationTests.test_user_face_mapping_through_viewer_rotation) ... ok
+test_short_run_and_single_execution (test_simulation.SimulationTests.test_short_run_and_single_execution) ... skipped 'Basilisk is not installed'
+test_vizard_sun_vector_and_body_axes (test_simulation.SimulationTests.test_vizard_sun_vector_and_body_axes) ... skipped 'Basilisk is not installed'
+Waiting for Vizard listener at tcp://invalid.example:5556 (up to 1 s).
+In Vizard select Receive & Reply and Live Display, then Start Visualization.
+test_dns_error_is_actionable (test_vizard.VizardReadinessTests.test_dns_error_is_actionable) ... ok
+Waiting for Vizard listener at tcp://127.0.0.1:5556 (up to 1 s).
+In Vizard select Receive & Reply and Live Display, then Start Visualization.
+test_interrupt_propagates (test_vizard.VizardReadinessTests.test_interrupt_propagates) ... ok
+Waiting for Vizard listener at tcp://127.0.0.1:5556 (up to 1 s).
+In Vizard select Receive & Reply and Live Display, then Start Visualization.
+Vizard TCP listener ready; starting Basilisk handshake.
+test_retries_then_closes_probe (test_vizard.VizardReadinessTests.test_retries_then_closes_probe) ... ok
+Waiting for Vizard listener at tcp://127.0.0.1:5556 (up to 0.1 s).
+In Vizard select Receive & Reply and Live Display, then Start Visualization.
+test_timeout_limits_attempt_and_sleep (test_vizard.VizardReadinessTests.test_timeout_limits_attempt_and_sleep) ... ok
+test_battery_states_units_and_power_balance (test_vizard_status.VizardStatusTests.test_battery_states_units_and_power_balance) ... skipped 'Basilisk is not installed'
+test_compact_panel_omits_wall_clock_measurement (test_vizard_status.VizardStatusTests.test_compact_panel_omits_wall_clock_measurement) ... skipped 'Basilisk is not installed'
+test_illumination_and_configured_cadence (test_vizard_status.VizardStatusTests.test_illumination_and_configured_cadence) ... skipped 'Basilisk is not installed'
+test_measured_cadence_speed_lag_and_reset (test_vizard_status.VizardStatusTests.test_measured_cadence_speed_lag_and_reset) ... skipped 'Basilisk is not installed'
+test_native_gauges_update_without_changing_physics (test_vizard_status.VizardStatusTests.test_native_gauges_update_without_changing_physics) ... skipped 'Basilisk is not installed'
+test_orbit_serializes_eclipse_and_charge_transitions (test_vizard_status.VizardStatusTests.test_orbit_serializes_eclipse_and_charge_transitions) ... skipped 'Basilisk is not installed'
+test_paced_status_uses_measured_wall_time (test_vizard_status.VizardStatusTests.test_paced_status_uses_measured_wall_time) ... skipped 'Basilisk is not installed'
+test_panel_can_be_disabled (test_vizard_status.VizardStatusTests.test_panel_can_be_disabled) ... skipped 'Basilisk is not installed'
+test_status_survives_segmented_mission (test_vizard_status.VizardStatusTests.test_status_survives_segmented_mission) ... skipped 'Basilisk is not installed'
+test_install_is_idempotent_and_preserves_original_source (test_vizard_ui_install.VizardUiInstallTests.test_install_is_idempotent_and_preserves_original_source) ... ok
+test_local_customizations_are_preserved (test_vizard_ui_install.VizardUiInstallTests.test_local_customizations_are_preserved) ... ok
+test_unknown_source_is_rejected_without_partial_install (test_vizard_ui_install.VizardUiInstallTests.test_unknown_source_is_rejected_without_partial_install) ... ok
+test_wrong_unity_version_is_rejected (test_vizard_ui_install.VizardUiInstallTests.test_wrong_unity_version_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 0.397s
+
+OK (skipped=35)

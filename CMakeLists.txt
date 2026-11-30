@@ -94,3 +94,10 @@ bsk_add_swig_module(
   LINK_LIBS perovsat_protocol_simulation
   OUTPUT_DIR "${PLUGIN_PKG_DIR}"
 )
+
+# Protocol requests C11, but the Basilisk 2.10.2 SDK uses the legacy MSVC
+# expansion of empty variadic arguments in BSK_PRINT. Visual Studio projects
+# share compile options for C and C++, so set the option on this target.
+if(MSVC)
+  target_compile_options(imuStimulus PRIVATE /Zc:preprocessor-)
+endif()

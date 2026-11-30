@@ -1,0 +1,6 @@
+source/*.xlsx
+source/*.pdf
+source/*.txt
+source/README.md
+output/*.csv
+output/.mplconfig/

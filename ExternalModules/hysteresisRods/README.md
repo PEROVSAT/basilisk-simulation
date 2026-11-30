@@ -11,8 +11,11 @@ See [architecture](../../docs/architecture.md) for scheduling and frames, and
 
 ## Parameters
 
-Material values are effective installed parameters: rod demagnetization is
-already folded in. They should not be treated as unadjusted bulk material data.
+The model requires effective installed parameters, including rod demagnetization.
+The configured values are unverified design assumptions: no installed-rod
+calibration establishes that demagnetization is actually folded in. They should
+not be treated as measured properties or replaced with bulk datasheet values.
+See [independent validation](../../docs/magnetic-validation.md).
 
 | Symbol | Unit | Meaning |
 | --- | --- | --- |

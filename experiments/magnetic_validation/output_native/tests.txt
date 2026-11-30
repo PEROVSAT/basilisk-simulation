@@ -1,0 +1,22 @@
+test_derivative_moment_torque_and_no_stage_mutation (tests.magnetic.test_hysteresis_rods.CompiledHysteresisTests.test_derivative_moment_torque_and_no_stage_mutation) ... ok
+test_finite_difference_and_transport_sign (tests.magnetic.test_hysteresis_rods.CompiledHysteresisTests.test_finite_difference_and_transport_sign) ... ok
+test_projection_is_explicit_and_quantified (tests.magnetic.test_hysteresis_rods.CompiledHysteresisTests.test_projection_is_explicit_and_quantified) ... ok
+test_boundary_slope_and_direction (tests.magnetic.test_hysteresis_rods.HysteresisReferenceTests.test_boundary_slope_and_direction) ... ok
+test_closed_cycle_energy_and_rotating_rod_work (tests.magnetic.test_hysteresis_rods.HysteresisReferenceTests.test_closed_cycle_energy_and_rotating_rod_work) ... ok
+test_config_matches_audited_fixture (tests.magnetic.test_hysteresis_rods.HysteresisReferenceTests.test_config_matches_audited_fixture) ... ok
+test_constant_fields_and_initial_states (tests.magnetic.test_hysteresis_rods.HysteresisReferenceTests.test_constant_fields_and_initial_states) ... ok
+test_independent_B_integration_against_exact_solution (tests.magnetic.test_hysteresis_rods.HysteresisReferenceTests.test_independent_B_integration_against_exact_solution) ... ok
+test_saturation_and_invalid_inputs (tests.magnetic.test_hysteresis_rods.HysteresisReferenceTests.test_saturation_and_invalid_inputs) ... ok
+test_shape_and_boundaries (tests.magnetic.test_hysteresis_rods.HysteresisReferenceTests.test_shape_and_boundaries) ... ok
+test_components_add_once_and_follow_euler_equation (tests.magnetic.test_magnetic_integration.MagneticIntegrationTests.test_components_add_once_and_follow_euler_equation) ... ok
+test_nonzero_rate_euler_transport (tests.magnetic.test_magnetic_integration.MagneticIntegrationTests.test_nonzero_rate_euler_transport) ... ok
+test_constant_field_rates_converge (tests.magnetic.test_numerical_convergence.NativeConvergenceTests.test_constant_field_rates_converge) ... ok
+test_loop_quadrature_converges (tests.magnetic.test_numerical_convergence.ReferenceConvergenceTests.test_loop_quadrature_converges) ... ok
+test_cases_frames_scaling_and_orthogonality (tests.magnetic.test_permanent_magnet.CompiledPermanentMagnetTests.test_cases_frames_scaling_and_orthogonality) ... ok
+test_hand_calculated_cases (tests.magnetic.test_permanent_magnet.DipoleReferenceTests.test_hand_calculated_cases) ... ok
+test_rotation_convention (tests.magnetic.test_permanent_magnet.DipoleReferenceTests.test_rotation_convention) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 10.988s
+
+OK

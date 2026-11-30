@@ -234,10 +234,10 @@ void HysteresisRods::computeDerivatives(double integTime,
     // for. Any out-of-strip correction belongs in UpdateState (once per full
     // discrete step, via projectS), not here.
     //
-    // No explicit "snap" is needed regardless: if S sits outside the strip,
-    // the f-clamp below saturates dS/dH toward the value that pulls S back
-    // in (or, if H is moving away, holds dS/dH at 0 until the strip catches
-    // up to S), so the ODE is self-correcting.
+    // The f-clamp bounds the derivative, but does not guarantee recovery:
+    // at dS/dH = k an out-of-strip state can move parallel to a boundary
+    // and retain its offset. Scheduled projection is a separate operation
+    // whose changes must be accounted for in energy/convergence studies.
     double S = this->magState->getState()(0, 0);
 
     double sigma;

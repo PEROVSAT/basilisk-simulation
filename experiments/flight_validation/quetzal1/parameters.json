@@ -1,0 +1,32 @@
+{
+  "purpose": "Quetzal-1 flight benchmark inventory, not a runnable or calibrated PEROVSAT configuration",
+  "deployment_utc": "2020-04-28T15:20:18Z",
+  "parameters": [
+    {"parameter":"Form factor","value":"1U","unit":"-","status":"reported hardware","source":"paper p.1231","uncertainty":"not applicable"},
+    {"parameter":"Mass","value":1.04,"unit":"kg","status":"design analysis input","source":"paper p.1233","uncertainty":"flight mass and tolerance not established"},
+    {"parameter":"Principal inertia used for energy proxy","value":[0.001816,0.001882,0.001621],"unit":"kg m^2","status":"reported physical parameters; converted from kg mm^2","source":"paper Table 2 p.1233","uncertainty":"measurement method, covariance and off-diagonal terms not established"},
+    {"parameter":"Center of mass","value":[0.000067,-0.001577,0.002509],"unit":"m","status":"reported physical parameters","source":"paper Table 2 p.1233","uncertainty":"reference origin and tolerance need confirmation"},
+    {"parameter":"Permanent magnet moment magnitude","value":0.7363,"unit":"A m^2","status":"ground measured","source":"paper p.1234","uncertainty":"measurement uncertainty not reported"},
+    {"parameter":"Permanent moment body vector","value":[0,0,-0.7363],"unit":"A m^2","status":"derived from measured magnitude and reported north-pole direction","source":"paper pp.1234-1235","uncertainty":"mounting tolerance and net spacecraft residual dipole unknown"},
+    {"parameter":"Magnet part and grade","value":"K&J D84, N42","unit":"-","status":"reported hardware","source":"paper p.1234","uncertainty":"flight part certificate not inspected"},
+    {"parameter":"Magnet diameter and height","value":[0.0127,0.00635],"unit":"m","status":"reported hardware","source":"paper p.1234","uncertainty":"manufacturing tolerances not supplied"},
+    {"parameter":"Hysteresis rods","value":"2 HyMu-80 rods along body X and Y","unit":"-","status":"reported hardware","source":"paper pp.1234-1235","uncertainty":"axis mounting tolerances unknown"},
+    {"parameter":"Rod length and diameter","value":[0.095,0.001],"unit":"m","status":"reported hardware","source":"paper p.1234","uncertainty":"manufacturing tolerances not supplied"},
+    {"parameter":"Rod volume each","value":7.461282552275758e-8,"unit":"m^3","status":"derived cylinder volume","source":"pi*(diameter/2)^2*length","uncertainty":"propagate dimensional tolerances when available"},
+    {"parameter":"Rod Bs, Br, Hc, p, q0","value":null,"unit":"T,T,A/m,-,-","status":"missing","source":"not established in inspected Quetzal-1 sources","uncertainty":"do not substitute CSSWE or PEROVSAT fitted values as measurements"},
+    {"parameter":"Initial rod state","value":null,"unit":"-","status":"missing","source":"no pre-deployment magnetization history","uncertainty":"requires physically admissible ensemble"},
+    {"parameter":"Rod plane to ADCS PCB distance","value":0.0649,"unit":"m","status":"reported layout","source":"paper p.1236","uncertainty":"not the full magnet-to-rod displacement vectors"},
+    {"parameter":"Full magnetic geometry and residual dipole","value":null,"unit":"m,A m^2","status":"incomplete","source":"paper Figure 4 gives qualitative placement","uncertainty":"need dimensioned hardware layout and assembled field map"},
+    {"parameter":"Deployment epoch","value":"2020-04-28T15:20:18Z","unit":"UTC","status":"official registration","source":"UN A/AC.105/INF/440 annex","uncertainty":"used as plotting origin; sensor-time latency remains unknown"},
+    {"parameter":"Orbit inclination","value":51.64,"unit":"deg","status":"official registration","source":"UN A/AC.105/INF/440 annex","uncertainty":"not an epoch-tagged osculating state"},
+    {"parameter":"Orbit period, apogee, perigee","value":[92.68,410,408],"unit":"min,km,km","status":"official registration","source":"UN A/AC.105/INF/440 annex","uncertainty":"not sufficient for initial orbital phase; differs from archive first-row altitude"},
+    {"parameter":"Archive ECI position and velocity","value":null,"unit":"likely km and km/s","status":"ground-derived, units inferred from magnitude","source":"variable dictionary rows 6-8 and 12-14; telemetry values","uncertainty":"TLE lineage, epoch conventions, time standard and ECI realization not specified"},
+    {"parameter":"Archive ECEF position","value":null,"unit":"likely m","status":"ground-derived, units inferred from magnitude","source":"variable dictionary rows 3-5; telemetry values","uncertainty":"not the same position units as ECI; must confirm upstream processing"},
+    {"parameter":"Rate telemetry resolution","value":0.7844,"unit":"deg/s","status":"paper reported; quantization verified separately from archive","source":"paper p.1241","uncertainty":"underlying step 200/255; rounding and encoding affect zero offset"},
+    {"parameter":"Nominal sampling/transmission period","value":10,"unit":"s","status":"reported operating cadence","source":"paper p.1237; archive README","uncertainty":"received sampling is irregular; verify per-row CDHS_CYCLE_TIME"},
+    {"parameter":"Gyro-to-spacecraft frame transformation","value":null,"unit":"rotation","status":"not independently verified","source":"archive axis labels and paper plots","uncertainty":"verify PCB/IMU mounting before component-level dynamics replay"},
+    {"parameter":"Initial attitude quaternion","value":null,"unit":"-","status":"missing","source":"not a column in received archive","uncertainty":"requires calibrated magnetic and Sun-vector reconstruction or ensemble"},
+    {"parameter":"Payload disturbance times and impulses","value":null,"unit":"UTC,N m s","status":"partially observable","source":"archive reset/configuration/current flags; paper pp.1238-1240","uncertainty":"counters do not identify precise carousel motion between contacts"},
+    {"parameter":"Aerodynamic coefficient","value":2.4,"unit":"-","status":"design assumption","source":"paper Table 2 p.1233","uncertainty":"attitude-dependent area and density model required"}
+  ]
+}

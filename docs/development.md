@@ -78,7 +78,9 @@ switching behavior.
 Rods need unique tags, unit body axes and an existing material key. Materials
 require positive `Bs` and `Hc`, `0 < Br < Bs`, and finite initial magnetization.
 Changing rod dimensions may require reconsidering effective material values,
-not just volume, because those values include installed demagnetization effects.
+not just volume: effective values must account for installed demagnetization
+effects. The current values have not been calibrated to the installed rods;
+see [magnetic validation](magnetic-validation.md).
 
 ## Build commands
 

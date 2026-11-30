@@ -1,0 +1,15 @@
+{
+  "dataset_commit": "86b512f52cad6cba850f63cd46f4dbb03ded93c3",
+  "dataset_license": "CC BY-SA 4.0",
+  "attribution": "Quetzal-1 CubeSat Team (2022), Quetzal-1 Telemetry; Universidad del Valle de Guatemala",
+  "base_url": "https://raw.githubusercontent.com/Quetzal-1-CubeSat-Team/quetzal1-telemetry/86b512f52cad6cba850f63cd46f4dbb03ded93c3/",
+  "files": [
+    {"remote_path": "telemetry/telemetry.xlsx", "sha256": "ce6bb73594d5eff47d01c0ce7e773853e80fd64decaed2e050b1da6362ea82b7"},
+    {"remote_path": "telemetry/variable_description.xlsx", "sha256": "b1a35339138775fff7665985a868de2cadb3def0f3726ff9ab785a31522cea46"},
+    {"remote_path": "LICENSE.txt", "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"},
+    {"remote_path": "telemetry/README.md", "sha256": "5c2986c59cbe138357b304383b8adb35ef2bc51dc46268f041b769f6b793eee3"}
+  ],
+  "paper_url": "https://jossonline.com/storage/2023/05/Final-Alvarez-Design-and-On-Orbit-Performance-of-the-Attitude-Determination-and-Passive-Control-System-for-the-Quetzal-1-CubeSat.pdf",
+  "deployment_source": "https://documents.un.org/doc/undoc/gen/v20/063/88/pdf/v2006388.pdf",
+  "flight_code_url": "https://github.com/Quetzal-1-CubeSat-Team/quetzal1-flight-software/blob/dbfb67a2c8a7336f765e320d37a8a02e3ab4c212/ADCS/src/ADCS/ADCS.ino"
+}

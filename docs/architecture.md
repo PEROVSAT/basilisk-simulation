@@ -132,8 +132,9 @@ and Earth eclipse illumination.
 
 The permanent magnet applies `m × B`. Each rod integrates the Flatley–Henretty
 hysteresis model using substituted flux state `S`, then recovers magnetization
-and torque. Material parameters are effective installed values, with
-demagnetization folded in. Attitude follows the integrator stage, while the
+and torque. The model requires effective installed material values including
+demagnetization, but the configured values remain unverified design assumptions.
+See [magnetic validation](magnetic-validation.md). Attitude follows the integrator stage, while the
 inertial WMM field is held between scheduled updates. Rod field rate combines
 an inertial finite difference with body rotation. See the
 [rod equations](../ExternalModules/hysteresisRods/README.md).

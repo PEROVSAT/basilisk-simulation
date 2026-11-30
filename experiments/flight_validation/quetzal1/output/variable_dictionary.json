@@ -1,0 +1,674 @@
+[
+  {
+    "source_row": 2,
+    "variable": "UTC_Timestamp",
+    "units": "-",
+    "description": "The UTC timestamp for each beacon that was received. Format: hh:mm:ss - dd/mm/yyyy.",
+    "notes": null
+  },
+  {
+    "source_row": 3,
+    "variable": "x_ecef",
+    "units": "-",
+    "description": "The X, Y and Z position coordinates of the satellite at the time of downlink, in the ECEF frame.",
+    "notes": "The satellite did not transmit this data, as it did not have an on-board GNSS receiver. It was added to this database to aid in any geographical analysis that anyone might want to perform."
+  },
+  {
+    "source_row": 4,
+    "variable": "y_ecef",
+    "units": "-",
+    "description": "The X, Y and Z position coordinates of the satellite at the time of downlink, in the ECEF frame.",
+    "notes": "The satellite did not transmit this data, as it did not have an on-board GNSS receiver. It was added to this database to aid in any geographical analysis that anyone might want to perform."
+  },
+  {
+    "source_row": 5,
+    "variable": "z_ecef",
+    "units": "-",
+    "description": "The X, Y and Z position coordinates of the satellite at the time of downlink, in the ECEF frame.",
+    "notes": "The satellite did not transmit this data, as it did not have an on-board GNSS receiver. It was added to this database to aid in any geographical analysis that anyone might want to perform."
+  },
+  {
+    "source_row": 6,
+    "variable": "x_eci",
+    "units": "-",
+    "description": "The X, Y and Z position coordinates of the satellite at the time of downlink, in the ECI frame.",
+    "notes": "The satellite did not transmit this data, as it did not have an on-board GNSS receiver. It was added to this database to aid in any geographical analysis that anyone might want to perform."
+  },
+  {
+    "source_row": 7,
+    "variable": "y_eci",
+    "units": "-",
+    "description": "The X, Y and Z position coordinates of the satellite at the time of downlink, in the ECI frame.",
+    "notes": "The satellite did not transmit this data, as it did not have an on-board GNSS receiver. It was added to this database to aid in any geographical analysis that anyone might want to perform."
+  },
+  {
+    "source_row": 8,
+    "variable": "z_eci",
+    "units": "-",
+    "description": "The X, Y and Z position coordinates of the satellite at the time of downlink, in the ECI frame.",
+    "notes": "The satellite did not transmit this data, as it did not have an on-board GNSS receiver. It was added to this database to aid in any geographical analysis that anyone might want to perform."
+  },
+  {
+    "source_row": 9,
+    "variable": "longitude",
+    "units": "-",
+    "description": "The LLA position coordinates of the satellite at the time of downlink.",
+    "notes": "The satellite did not transmit this data, as it did not have an on-board GNSS receiver. It was added to this database to aid in any geographical analysis that anyone might want to perform."
+  },
+  {
+    "source_row": 10,
+    "variable": "latitude",
+    "units": "-",
+    "description": "The LLA position coordinates of the satellite at the time of downlink.",
+    "notes": "The satellite did not transmit this data, as it did not have an on-board GNSS receiver. It was added to this database to aid in any geographical analysis that anyone might want to perform."
+  },
+  {
+    "source_row": 11,
+    "variable": "altitude",
+    "units": "-",
+    "description": "The LLA position coordinates of the satellite at the time of downlink.",
+    "notes": "The satellite did not transmit this data, as it did not have an on-board GNSS receiver. It was added to this database to aid in any geographical analysis that anyone might want to perform."
+  },
+  {
+    "source_row": 12,
+    "variable": "vx_eci",
+    "units": "-",
+    "description": "The X, Y and Z velocity coordinates of the satellite at the time of downlink, in the ECI frame.",
+    "notes": "The satellite did not transmit this data, as it did not have an on-board GNSS receiver. It was added to this database to aid in any geographical analysis that anyone might want to perform."
+  },
+  {
+    "source_row": 13,
+    "variable": "vy_eci",
+    "units": "-",
+    "description": "The X, Y and Z velocity coordinates of the satellite at the time of downlink, in the ECI frame.",
+    "notes": "The satellite did not transmit this data, as it did not have an on-board GNSS receiver. It was added to this database to aid in any geographical analysis that anyone might want to perform."
+  },
+  {
+    "source_row": 14,
+    "variable": "vz_eci",
+    "units": "-",
+    "description": "The X, Y and Z velocity coordinates of the satellite at the time of downlink, in the ECI frame.",
+    "notes": "The satellite did not transmit this data, as it did not have an on-board GNSS receiver. It was added to this database to aid in any geographical analysis that anyone might want to perform."
+  },
+  {
+    "source_row": 15,
+    "variable": "hora",
+    "units": "-",
+    "description": "The hour counter for the on-board RTC when beacon was sent.",
+    "notes": null
+  },
+  {
+    "source_row": 16,
+    "variable": "minuto",
+    "units": "-",
+    "description": "The minute counter for the on-board RTC when beacon was sent.",
+    "notes": null
+  },
+  {
+    "source_row": 17,
+    "variable": "segundo",
+    "units": "-",
+    "description": "The second counter for the on-board RTC when beacon was sent.",
+    "notes": null
+  },
+  {
+    "source_row": 18,
+    "variable": "dia",
+    "units": "-",
+    "description": "The day counter for the on-board RTC when beacon was sent.",
+    "notes": null
+  },
+  {
+    "source_row": 19,
+    "variable": "mes",
+    "units": "-",
+    "description": "The month counter for the on-board RTC when beacon was sent.",
+    "notes": null
+  },
+  {
+    "source_row": 20,
+    "variable": "year",
+    "units": "-",
+    "description": "The year counter for the on-board RTC when beacon was sent.",
+    "notes": null
+  },
+  {
+    "source_row": 21,
+    "variable": "ADM_status",
+    "units": "-",
+    "description": "Tells what antennas (4 in total) have been deployed (0 stowed, 1 deployed). One bit for each antenna status (0x0F or 15 if all deployed)",
+    "notes": null
+  },
+  {
+    "source_row": 22,
+    "variable": "EPS_status",
+    "units": "-",
+    "description": "Subsystem communication success (S: 0x53 or 83)\nError (E: 0x45 or 69)",
+    "notes": null
+  },
+  {
+    "source_row": 23,
+    "variable": "HEATER_status",
+    "units": "-",
+    "description": "The battery must be above 0°C. Four status: Automatic on (0x99 or 153), Automatic off (0x96 or 150), manual on (0x69 or 105), manual off (0x66 or 102). Automatic operation means controlled by the On-Board Computer, manual means stablished by the Ground Control Station at UVG. If the temperature is between 3 and 5°C, OBC will not command the heater to turn on or off so, it will send (0x90 or 144).",
+    "notes": null
+  },
+  {
+    "source_row": 24,
+    "variable": "ADCS_status",
+    "units": "-",
+    "description": "Attitude and Determination Subsystem communication success (S: 0x53) if it was able to send all its data. If not, error (E: 0x45 ).",
+    "notes": null
+  },
+  {
+    "source_row": 25,
+    "variable": "PAYLOAD_status",
+    "units": "-",
+    "description": "Always sends (S: 0x53) unless payload had operation error, then it sends Error (E: 0x45 )",
+    "notes": null
+  },
+  {
+    "source_row": 26,
+    "variable": "ADM_resetS",
+    "units": "-",
+    "description": "How many times the Antenna Deployment Subsystem has been reseted by software due to some error with configuration or communication (maximum value of 255 resets)",
+    "notes": null
+  },
+  {
+    "source_row": 27,
+    "variable": "EPS_resetS",
+    "units": "-",
+    "description": "How many times the Electric Power Subsystem has been reseted by software due to some error with configuration or communication (maximum value of 255 resets)",
+    "notes": null
+  },
+  {
+    "source_row": 28,
+    "variable": "ADCS_resetS",
+    "units": "-",
+    "description": "How many times the Attitude Determination and Control Subsystem has been reseted by software due to some error with configuration or communication (maximum value of 255 resets)",
+    "notes": null
+  },
+  {
+    "source_row": 29,
+    "variable": "ADCS_resetH",
+    "units": "-",
+    "description": "How many times the Attitude Determination and Control Subsystem has been reseted by hardware due to some error, such as short-circuit, overcurrent or of lack of current in the batteries (maximum value of 255 resets)",
+    "notes": null
+  },
+  {
+    "source_row": 30,
+    "variable": "COMMS_resetH",
+    "units": "-",
+    "description": "How many times the Communication Subsystem has been reseted by hardware due to some error, such as short-circuit, overcurrent or of lack of current in the batteries (maximum value of 255 resets)",
+    "notes": null
+  },
+  {
+    "source_row": 31,
+    "variable": "CDHS_reset",
+    "units": "-",
+    "description": "How many times the On-Board Computer has been reseted by software due watchdog timer or of lack of current in the batteries (maximum value of 65,535 resets)",
+    "notes": null
+  },
+  {
+    "source_row": 32,
+    "variable": "EPS_temperature",
+    "units": "°C",
+    "description": "Temperature of the battery in the Electric Power Subsystem",
+    "notes": null
+  },
+  {
+    "source_row": 33,
+    "variable": "state_charge",
+    "units": "%",
+    "description": "What is the charge level of the battery?",
+    "notes": null
+  },
+  {
+    "source_row": 34,
+    "variable": "battery_voltage",
+    "units": "Volts",
+    "description": "What is the nominal voltage of the battery?",
+    "notes": null
+  },
+  {
+    "source_row": 35,
+    "variable": "average_current",
+    "units": "milliamps",
+    "description": "What is the average current flowing in or out of the battery?",
+    "notes": null
+  },
+  {
+    "source_row": 36,
+    "variable": "remaining_capacity",
+    "units": "milliamps/hr",
+    "description": "How much electrical charge is left in the battery? (Max. 4000 mAh)",
+    "notes": null
+  },
+  {
+    "source_row": 37,
+    "variable": "average_power",
+    "units": "Watts",
+    "description": "What is the average power given to the battery or taken from it?",
+    "notes": null
+  },
+  {
+    "source_row": 38,
+    "variable": "state_health",
+    "units": "%",
+    "description": "Percentage of the battery capacity that can still be recharged [i.e. a state of health of 90% indicates that the battery can only charge to 90% of it's total capacity (4000 mAh) meaning 3,600 mAh].",
+    "notes": null
+  },
+  {
+    "source_row": 39,
+    "variable": "CH1_voltage",
+    "units": "Volts",
+    "description": "Voltage measured at the electrical channel connecting the solar panels to the node between the battery and the satellite's systems",
+    "notes": null
+  },
+  {
+    "source_row": 40,
+    "variable": "CH1_current",
+    "units": "milliamps",
+    "description": "Current flowing from the panels to the satellite's systems and battery",
+    "notes": null
+  },
+  {
+    "source_row": 41,
+    "variable": "CH2_voltage",
+    "units": "Volts",
+    "description": "Voltage measured at the electrical channel connecting the node between solar panels and battery to the satellite's systems",
+    "notes": null
+  },
+  {
+    "source_row": 42,
+    "variable": "CH2_current",
+    "units": "milliamps",
+    "description": "Sum of the current flowing from the panels and the current flowing from the battery to the satellite's systems",
+    "notes": null
+  },
+  {
+    "source_row": 43,
+    "variable": "CH3_voltage",
+    "units": "Volts",
+    "description": "Voltage measured at the electrical channel connecting the node between solar panels and battery to the satellite's 5V voltage regulator",
+    "notes": null
+  },
+  {
+    "source_row": 44,
+    "variable": "CH3_current",
+    "units": "milliamps",
+    "description": "Sum of the current flowing from the panels and the current flowing from the battery to the 5V voltage regulator",
+    "notes": null
+  },
+  {
+    "source_row": 45,
+    "variable": "ADCS_current",
+    "units": "milliamps",
+    "description": "How much current does the Attitude Determination and Control Subsystem consume?",
+    "notes": null
+  },
+  {
+    "source_row": 46,
+    "variable": "COMMS_current",
+    "units": "milliamps",
+    "description": "How much current does the Communication Subsystem consume?",
+    "notes": null
+  },
+  {
+    "source_row": 47,
+    "variable": "PAYLOAD_current",
+    "units": "milliamps",
+    "description": "How much current does the Payload (camera and motor)Subsystem consume?",
+    "notes": null
+  },
+  {
+    "source_row": 48,
+    "variable": "HEATER_current",
+    "units": "milliamps",
+    "description": "How much current does the battery heater consume?",
+    "notes": null
+  },
+  {
+    "source_row": 49,
+    "variable": "fault_flags",
+    "units": "-",
+    "description": "4 short-circuit flags and 4 overcurrent flags (one for each module). Set value means fault",
+    "notes": null
+  },
+  {
+    "source_row": 50,
+    "variable": "communication_flags",
+    "units": "-",
+    "description": "Electric Power Subsystem sensors. Bit 0 (lsb): current monitor 1; Bit 1: current monitor 2; Bit 2: current monitor 3; Bit 3: Fuel gauge for the batteries; Bit 4: batteries temperature sensor (If Bit_x == 1, device has sent correct data, else corrupted data)",
+    "notes": null
+  },
+  {
+    "source_row": 51,
+    "variable": "transmission_flags_EPS",
+    "units": "-",
+    "description": "Electric Power sensors. Bit 0 (lsb): current monitor 1; Bit 1: current monitor 2; Bit 2: current monitor 3; Bit 3: Fuel gauge for the batteries; Bit 4: batteries temperature sensor (If Bit_x == 1, device has transmitted correctly, else it did not transmit correctly)",
+    "notes": null
+  },
+  {
+    "source_row": 52,
+    "variable": "gyro_X",
+    "units": "°/s",
+    "description": "Attitude and Determination Subsystem. Gyroscope X-axis value",
+    "notes": null
+  },
+  {
+    "source_row": 53,
+    "variable": "gyro_Y",
+    "units": "°/s",
+    "description": "Attitude and Determination Subsystem. Gyroscope Y-axis value",
+    "notes": null
+  },
+  {
+    "source_row": 54,
+    "variable": "gyro_Z",
+    "units": "°/s",
+    "description": "Attitude and Determination Subsystem. Gyroscope Z-axis value",
+    "notes": null
+  },
+  {
+    "source_row": 55,
+    "variable": "mag_X",
+    "units": "uT",
+    "description": "Attitude and Determination Subsystem. Magnetometer X-axis value in microTeslas",
+    "notes": null
+  },
+  {
+    "source_row": 56,
+    "variable": "mag_Y",
+    "units": "uT",
+    "description": "Attitude and Determination Subsystem. Magnetometer Y-axis value in microTeslas",
+    "notes": null
+  },
+  {
+    "source_row": 57,
+    "variable": "mag_Z",
+    "units": "uT",
+    "description": "Attitude and Determination Subsystem. Magnetometer Z-axis value in microTeslas",
+    "notes": null
+  },
+  {
+    "source_row": 58,
+    "variable": "ADC1_CH1",
+    "units": "Volts",
+    "description": "Attitude and Determination Subsystem. Photodiode value in face +X",
+    "notes": "Two photodiodes per satellite face. Each connected to a separate ADC. This is for ADC #1."
+  },
+  {
+    "source_row": 59,
+    "variable": "ADC1_CH2",
+    "units": "Volts",
+    "description": "Attitude and Determination Subsystem. Photodiode value in face -Y",
+    "notes": "Two photodiodes per satellite face. Each connected to a separate ADC. This is for ADC #1."
+  },
+  {
+    "source_row": 60,
+    "variable": "ADC1_CH3",
+    "units": "Volts",
+    "description": "Attitude and Determination Subsystem. Photodiode value in face -X",
+    "notes": "Two photodiodes per satellite face. Each connected to a separate ADC. This is for ADC #1."
+  },
+  {
+    "source_row": 61,
+    "variable": "ADC1_CH4",
+    "units": "Volts",
+    "description": "Attitude and Determination Subsystem. Photodiode value in face +Y",
+    "notes": "Two photodiodes per satellite face. Each connected to a separate ADC. This is for ADC #1."
+  },
+  {
+    "source_row": 62,
+    "variable": "ADC1_CH5",
+    "units": "Volts",
+    "description": "Attitude and Determination Subsystem. Photodiode value in face +Z",
+    "notes": "Two photodiodes per satellite face. Each connected to a separate ADC. This is for ADC #1."
+  },
+  {
+    "source_row": 63,
+    "variable": "ADC1_CH6",
+    "units": "Volts",
+    "description": "Attitude and Determination Subsystem. Photodiode value in face -Z",
+    "notes": "Two photodiodes per satellite face. Each connected to a separate ADC. This is for ADC #1."
+  },
+  {
+    "source_row": 64,
+    "variable": "ADC2_CH1",
+    "units": "Volts",
+    "description": "Attitude and Determination Subsystem. Photodiode value in face +X",
+    "notes": "Two photodiodes per satellite face. Each connected to a separate ADC. This is for ADC #2."
+  },
+  {
+    "source_row": 65,
+    "variable": "ADC2_CH2",
+    "units": "Volts",
+    "description": "Attitude and Determination Subsystem. Photodiode value in face -Y",
+    "notes": "Two photodiodes per satellite face. Each connected to a separate ADC. This is for ADC #2."
+  },
+  {
+    "source_row": 66,
+    "variable": "ADC2_CH3",
+    "units": "Volts",
+    "description": "Attitude and Determination Subsystem. Photodiode value in face -X",
+    "notes": "Two photodiodes per satellite face. Each connected to a separate ADC. This is for ADC #2."
+  },
+  {
+    "source_row": 67,
+    "variable": "ADC2_CH4",
+    "units": "Volts",
+    "description": "Attitude and Determination Subsystem. Photodiode value in face +Y",
+    "notes": "Two photodiodes per satellite face. Each connected to a separate ADC. This is for ADC #2."
+  },
+  {
+    "source_row": 68,
+    "variable": "ADC2_CH5",
+    "units": "Volts",
+    "description": "Attitude and Determination Subsystem. Photodiode value in face +Z",
+    "notes": "Two photodiodes per satellite face. Each connected to a separate ADC. This is for ADC #2."
+  },
+  {
+    "source_row": 69,
+    "variable": "ADC2_CH6",
+    "units": "Volts",
+    "description": "Attitude and Determination Subsystem. Photodiode value in face -Z",
+    "notes": "Two photodiodes per satellite face. Each connected to a separate ADC. This is for ADC #2."
+  },
+  {
+    "source_row": 70,
+    "variable": "BNO055_temperature",
+    "units": "°C",
+    "description": "Attitude and Determination Subsystem. Magnetometer internal temperature sensor",
+    "notes": null
+  },
+  {
+    "source_row": 71,
+    "variable": "ADCS_temperature1",
+    "units": "°C",
+    "description": "Attitude and Determination Subsystem. Additional temperature sensor (TMP100)",
+    "notes": null
+  },
+  {
+    "source_row": 72,
+    "variable": "transmission_flags_ADCS",
+    "units": "-",
+    "description": "Attitude and Determination Subsystem. \n1 = Transmission successful; 0 = Transmission failed\nInertial Measurement Unit (BNO055) bit 0\nAnalog to Digital Converter 1 bit 1\nAnalog to Digital Converter 2 bit 2\nTemperature sensor bit 3",
+    "notes": null
+  },
+  {
+    "source_row": 73,
+    "variable": "package_counter",
+    "units": "-",
+    "description": "How many beacons have been sent?",
+    "notes": "Would reset on each CDHS reset."
+  },
+  {
+    "source_row": 74,
+    "variable": "camera_mode",
+    "units": "-",
+    "description": "Operating mode of the Payload module (0: automatic picture capture & download)",
+    "notes": null
+  },
+  {
+    "source_row": 75,
+    "variable": "picture_counter",
+    "units": "-",
+    "description": "How many pictures have been sent?",
+    "notes": "Not implemented in software."
+  },
+  {
+    "source_row": 76,
+    "variable": "CDHS_CYCLE_TIME",
+    "units": "-",
+    "description": "No. of seconds to wait between each CDHS Task execution (EPS & ADCS inspection + beacon transmission)",
+    "notes": null
+  },
+  {
+    "source_row": 77,
+    "variable": "CDHS_WDT",
+    "units": "-",
+    "description": "No. of hours to wait before executing a Watchdog Timer reset (OBC software reset)",
+    "notes": null
+  },
+  {
+    "source_row": 78,
+    "variable": "ADM_SOC_LIMIT",
+    "units": "-",
+    "description": "Minimum battery state of charge required to execute the ADM Task (i.e. 60% charge)",
+    "notes": null
+  },
+  {
+    "source_row": 79,
+    "variable": "ADCS_SOC_LIMIT",
+    "units": "-",
+    "description": "Minimum battery state of charge required to execute the ADCS Task (i.e. 30% charge)",
+    "notes": null
+  },
+  {
+    "source_row": 80,
+    "variable": "COMMS_SOC_LIMIT",
+    "units": "-",
+    "description": "Minimum battery state of charge required to execute the ADCS Task (i.e. 50% charge)",
+    "notes": null
+  },
+  {
+    "source_row": 81,
+    "variable": "PLD_SOC_LIMIT",
+    "units": "-",
+    "description": "Minimum battery state of charge required to execute the Payload Task (i.e. 70% charge)",
+    "notes": null
+  },
+  {
+    "source_row": 82,
+    "variable": "HEATER_CYCLE_TIME",
+    "units": "-",
+    "description": "No. of seconds to wait between each HEATER Task execution (battery temperature inspection and consequent heater switching ON/OFF)",
+    "notes": null
+  },
+  {
+    "source_row": 83,
+    "variable": "HEATER_EMON_TIME",
+    "units": "-",
+    "description": "No. of 30-second periods to wait before turning the Battery Heater OFF (during heater emergency mode) (i.e. 40 -> 40*30s = 1200s = 20min)",
+    "notes": null
+  },
+  {
+    "source_row": 84,
+    "variable": "HEATER_EMOFF_TIME",
+    "units": "-",
+    "description": "No. of 30-second periods to wait before turning the Battery Heater ON (during heater emergency mode) (i.e. 30 -> 30*30s = 900s = 15min)",
+    "notes": null
+  },
+  {
+    "source_row": 85,
+    "variable": "ADM_CYCLE_TIME",
+    "units": "-",
+    "description": "No. of seconds to wait between each ADM Task execution (Antenna inspection for deployment confirmation or startup of antenna deployment sequence)",
+    "notes": null
+  },
+  {
+    "source_row": 86,
+    "variable": "ADM_BURN_TIME",
+    "units": "-",
+    "description": "Duration of the burning sequence of each antenna (in seconds) (i.e. 60 -> Turn ON each antenna deploying resistor for 60s) ",
+    "notes": null
+  },
+  {
+    "source_row": 87,
+    "variable": "ADM_MAX_CYCLES",
+    "units": "-",
+    "description": "Maximum number of antenna deployment cycles (burning each individual antenna during 60s). If maximum is reached and one of the antennas has not deployed, the ADM Task now waits X minutes to restart deployment cycles (Minutes specified by ADM_WAIT_TIME2)",
+    "notes": null
+  },
+  {
+    "source_row": 88,
+    "variable": "ADM_WAIT_TIME1",
+    "units": "-",
+    "description": "No. of seconds to wait before starting a new antenna deployment cycle in case an antenna did not deploy in the first try.",
+    "notes": null
+  },
+  {
+    "source_row": 89,
+    "variable": "ADM_WAIT_TIME2",
+    "units": "-",
+    "description": "No. of minutes to wait before restarting antenna deployment cycles after having reached maximum number of cycles using ADM_WAIT_TIME1",
+    "notes": null
+  },
+  {
+    "source_row": 90,
+    "variable": "ADM_ENABLE",
+    "units": "-",
+    "description": "Bit enabling the antenna deployment sequence (0: sequence disabled; 1: sequence enabled)",
+    "notes": null
+  },
+  {
+    "source_row": 91,
+    "variable": "COMMS_CYCLE_TIME",
+    "units": "-",
+    "description": "No. of seconds to wait between each COMMS Task execution (RX inspection to determine if a GCS command was received) ",
+    "notes": null
+  },
+  {
+    "source_row": 92,
+    "variable": "PLD_CYCLE_TIME",
+    "units": "-",
+    "description": "No. of minutes to wait between each Payload Task execution (automatic picture capture & download)",
+    "notes": null
+  },
+  {
+    "source_row": 93,
+    "variable": "PLD_OP_MODE",
+    "units": "-",
+    "description": "Operating mode of the Payload module (0: automatic picture capture & download) [Same value as camera_mode]",
+    "notes": null
+  },
+  {
+    "source_row": 94,
+    "variable": "CAM_RESOLUTION",
+    "units": "-",
+    "description": "Bit indicating camera resolution used for picture capture (1: 320x240; 2: 640x480; 3: 1024x768; 4: 1280x960; 5: 1600x1200; 6: 2048x1536; 7: 2592x1944)",
+    "notes": "Not implemented in software."
+  },
+  {
+    "source_row": 95,
+    "variable": "CAM_EXPOSURE",
+    "units": "-",
+    "description": "Bit indicating camera exposure for picture capture",
+    "notes": "Not implemented in software."
+  },
+  {
+    "source_row": 96,
+    "variable": "CAM_SAVE_TIME",
+    "units": "-",
+    "description": "No. of seconds to wait after picture capture to enable correct picture save into the SD Memory",
+    "notes": "Not implemented in software."
+  },
+  {
+    "source_row": 97,
+    "variable": "PLD_ENABLE",
+    "units": "-",
+    "description": "Bit enabling the Payload Task execution (0: disabled; 1: enabled)",
+    "notes": null
+  }
+]

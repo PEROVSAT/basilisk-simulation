@@ -165,7 +165,8 @@ DEVICES = (
 
 
 # ---------------------------------------------------------------------------
-# Hysteresis rods (Flatley–Henretty as-installed params; demag folded in)
+# Hysteresis rods (Flatley–Henretty effective-parameter design assumptions;
+# installed-rod calibration and demagnetization treatment remain unverified).
 # ---------------------------------------------------------------------------
 
 ROD_LENGTH_M = 0.095

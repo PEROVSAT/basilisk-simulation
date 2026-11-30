@@ -1,0 +1,11 @@
+Experiment: magnetic_orbit_0.1
+Status: complete
+Run at: 2026-11-30T20:51:21.849888
+============================================================
+Duration: 6000.0 s
+Timestep: 0.100 s
+Record period: 1.000 s
+Vizard: off
+Vizard live: off
+Real-time: off
+Final SOC: 79.8%
