@@ -9,11 +9,16 @@ requires = [
 build-backend = "scikit_build_core.build"
 
 [project]
-name = "perovsat-plugins"
+name = "perovsat"
 version = "0.1.0"
-description = "Compiled Basilisk modules for the PEROVSAT simulation"
+description = "PEROVSAT Basilisk simulation and compiled attitude plugins"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.24",
+]
 
 [tool.scikit-build]
-# No source-tree Python packages — all package contents (including __init__.py)
-# are written into SKBUILD_PLATLIB_DIR by CMakeLists.txt at configure time.
-wheel.packages = []
+# Source-tree package. CMakeLists.txt also installs the compiled
+# perovsat_plugins package into SKBUILD_PLATLIB_DIR, and that platlib
+# is shipped in the same wheel.
+wheel.packages = ["perovsat"]

@@ -6,8 +6,9 @@ The active `HysteresisRods` C++ state effector models passive magnetic damping
 using the Flatley-Henretty equations in the Burton S-substitution form
 (`p = 2`, `q0 = 0`). Each rod has one integrated scalar state, `S`.
 
-See [architecture](../../docs/architecture.md) for scheduling and frames, and
-[config.py](../../perovsat/config.py) for installed values and rod geometry.
+Installed values and rod geometry are in
+[config.py](../../perovsat/config.py). Task ordering is in
+[signals.py](../../perovsat/signals.py).
 
 ## Parameters
 
@@ -53,9 +54,7 @@ adaptive RKF45, not fixed-step RK4.
 Basilisk's WMM updates at the task period. Between updates, the inertial field
 is held constant (zero-order hold). The rod field-rate estimate combines an
 inertial finite difference with the body transport term `-cross(omega, B_body)`.
-The unfinished continuous-WMM design is not used by this model.
-
 From the repository root, run `make smoke` for imports and `make test` for
 regressions and a short simulation. These checks do not establish physical
 accuracy of hysteresis loops or multi-day damping. For model changes, compare
-representative results at finer task periods; see [development](../../docs/development.md).
+representative results at finer task periods.

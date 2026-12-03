@@ -1,8 +1,0 @@
-Experiment: power
-Run at: 2026-10-15T21:26:26.858703
-============================================================
-Duration: 259200.0 s
-Timestep: 1.000 s
-Record period: 10.000 s
-Vizard: off
-Final SOC: 52.4%
