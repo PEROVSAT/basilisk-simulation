@@ -1,5 +1,5 @@
 _VizFiles
-experiments/mission/output/
+runners/mission/output/
 .build/
 
 # Spacecraft CAD and prepared viewer assets stay local.

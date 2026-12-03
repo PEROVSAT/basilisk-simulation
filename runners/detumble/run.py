@@ -9,7 +9,7 @@ from pathlib import Path
 from perovsat import Config, Simulation, TimeConfig
 from perovsat.recording import record_attitude, record_mag, record_pmac
 from perovsat.vizard import attach_vizard
-from experiments.plotting import (
+from runners.plotting import (
     plot_detumble_curve,
     plot_hysteresis_loops,
     plot_magnetic_field,

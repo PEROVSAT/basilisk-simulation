@@ -31,13 +31,20 @@ _FACE_COLORS = {
 }
 
 
-def save_figure(fig, output_dir, filename, dpi=150):
+def save_figure(fig, output_dir, filename, dpi=150, *, tight_rect=None, tight=True):
     if output_dir is None:
         raise ValueError("output_dir is required to save a figure")
     directory = Path(output_dir)
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / filename
-    fig.tight_layout()
+    if tight and tight_rect is None:
+        fig.tight_layout()
+    elif tight:
+        fig.tight_layout(rect=tight_rect)
+    else:
+        # Importing the simulator turns on figure.autolayout, which reflows a
+        # GridSpec at save time and warns when an axis has no subplot spec.
+        fig.set_layout_engine("none")
     fig.savefig(path, dpi=dpi)
     plt.close(fig)
     print(f"Saved: {path}")

@@ -124,6 +124,14 @@ class PowerData:
 
 
 @dataclass(frozen=True, eq=False)
+class SunData:
+    """Inertial Sun position in meters, same frame as spacecraft position."""
+
+    t: np.ndarray
+    r_SN_N: np.ndarray
+
+
+@dataclass(frozen=True, eq=False)
 class FacesData:
     """Per-face illumination in ``[0, 1]`` and irradiance in W/m²."""
 
@@ -162,4 +170,5 @@ __all__ = [
     "PmacData",
     "PowerData",
     "RodData",
+    "SunData",
 ]

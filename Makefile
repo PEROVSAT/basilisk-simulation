@@ -1,11 +1,11 @@
 # PEROVSAT Basilisk toolchain
 #
 #   make shell
-#   make run SCRIPT=experiments/detumble/run.py
+#   make run SCRIPT=runners/detumble/run.py
 #   make plugins
 #   make image
 #
-# Experiments are plain Python scripts. Adding one does not change this file.
+# Runners are plain Python scripts. Adding one does not change this file.
 
 IMAGE               ?= perovsat-bsk
 DOCKER_ARGS         ?=
@@ -22,7 +22,7 @@ IMAGE_STAMP         := .build/image.id
 # -it only when stdin is a TTY so `make run` works from scripts and CI.
 TTY_FLAGS := $(shell [ -t 0 ] && echo -it)
 
-# Repo root covers both experiments.* and perovsat.* — no sys.path hacks.
+# Repo root covers both runners.* and perovsat.* — no sys.path hacks.
 PYTHONPATH_VAL := $(CONTAINER_WORKSPACE)
 
 DOCKER_RUN = docker run --rm $(TTY_FLAGS) $(DOCKER_ARGS) \
@@ -35,7 +35,7 @@ DOCKER_RUN = docker run --rm $(TTY_FLAGS) $(DOCKER_ARGS) \
 	$(IMAGE)
 
 PLUGIN_SRCS := pyproject.toml CMakeLists.txt
-PLUGIN_SRCS += $(shell find ExternalModules messages python -type f 2>/dev/null)
+PLUGIN_SRCS += $(shell find ExternalModules messages -type f 2>/dev/null)
 ifneq ($(HAS_PROTOCOL),)
 PLUGIN_SRCS += $(PROTOCOL_DIR)/pyproject.toml $(wildcard $(PROTOCOL_DIR)/CMakeLists.txt)
 PLUGIN_SRCS += $(shell find "$(PROTOCOL_DIR)/src" "$(PROTOCOL_DIR)/include" "$(PROTOCOL_DIR)/python" -type f 2>/dev/null)
@@ -49,7 +49,7 @@ help:
 	@echo "PEROVSAT Basilisk"
 	@echo
 	@echo "  make shell                                  Container shell (venv on PATH)"
-	@echo "  make run SCRIPT=experiments/detumble/run.py Run a Python script in the container"
+	@echo "  make run SCRIPT=runners/detumble/run.py     Run a Python script in the container"
 	@echo "  make plugins                                Compile C++ plugins if sources changed"
 	@echo "  make plugins-force                          Recompile C++ plugins"
 	@echo "  make smoke                                  Import the compiled plugins"
@@ -59,7 +59,7 @@ help:
 	@echo "  make image-clean                            Remove the local Docker image"
 	@echo
 	@echo "Examples:"
-	@echo "  make run SCRIPT=experiments/detumble/run.py"
+	@echo "  make run SCRIPT=runners/detumble/run.py"
 	@echo
 	@echo "ARGS is appended to 'make run'."
 
@@ -104,7 +104,7 @@ endif
 
 run: plugins
 ifndef SCRIPT
-	$(error SCRIPT= is required, e.g. make run SCRIPT=experiments/detumble/run.py)
+	$(error SCRIPT= is required, e.g. make run SCRIPT=runners/detumble/run.py)
 endif
 	$(DOCKER_RUN) python $(SCRIPT) $(ARGS)
 

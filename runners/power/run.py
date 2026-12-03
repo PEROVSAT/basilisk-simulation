@@ -8,7 +8,7 @@ from pathlib import Path
 
 from perovsat import Config, Simulation, TimeConfig
 from perovsat.recording import record_attitude, record_power
-from experiments.plotting import plot_detumble_curve, plot_power_by_sink, plot_power_history
+from runners.plotting import plot_detumble_curve, plot_power_by_sink, plot_power_history
 
 HERE = Path(__file__).resolve().parent
 

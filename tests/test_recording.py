@@ -22,6 +22,7 @@ from perovsat.recording import (
     record_mag,
     record_pmac,
     record_power,
+    record_sun,
 )
 from perovsat.signals import Signals
 
@@ -116,6 +117,8 @@ class RecordingValidationTests(unittest.TestCase):
             record_faces(FakeSim(_signals()))
         with self.assertRaisesRegex(ValueError, "signals.sun_state"):
             record_faces(FakeSim(_signals(sun_state=None, eclipse=Message("ecl"))))
+        with self.assertRaisesRegex(ValueError, "signals.sun_state"):
+            record_sun(FakeSim(_signals(sun_state=None)))
         with self.assertRaisesRegex(ValueError, "PMAC recording requires"):
             record_pmac(FakeSim(_signals()))
         with self.assertRaisesRegex(ValueError, "tags differ"):
@@ -295,6 +298,16 @@ class RecordingTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "specific force must be finite"):
             imu_h.read()
+
+    def test_read_sun_position(self):
+        sun = Message("sun")
+        sim = FakeSim(_signals(sun_state=sun))
+        handle = record_sun(sim, every_s=1.0)
+        position = np.array([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+        _load(sim, [0, _NS], {sun: {"PositionVector": position}})
+        data = handle.read()
+        np.testing.assert_allclose(data.t, [0.0, 1.0])
+        np.testing.assert_allclose(data.r_SN_N, position)
 
     def test_empty_recorder_raises_on_read(self):
         sim = FakeSim(_signals())

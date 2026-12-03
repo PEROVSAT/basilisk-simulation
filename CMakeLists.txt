@@ -28,12 +28,25 @@ find_package(bsk-sdk CONFIG REQUIRED)
 set(PLUGIN_PKG_DIR "${SKBUILD_PLATLIB_DIR}/perovsat_plugins")
 
 # Package init imports generated messaging before SWIG wrappers so custom
-# message fields (e.g. hysteresisDebugOutMsg) expose recorder().
-configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/python/perovsat_plugins/__init__.py"
-  "${PLUGIN_PKG_DIR}/__init__.py"
-  COPYONLY
-)
+# message fields (e.g. hysteresisDebugOutMsg) expose recorder(). Written here
+# so the source tree does not carry a package that only exists after the build.
+file(MAKE_DIRECTORY "${PLUGIN_PKG_DIR}")
+file(WRITE "${PLUGIN_PKG_DIR}/__init__.py" [=[import sys
+
+from Basilisk.architecture import cSysModel as _cSysModel
+
+# SWIG-generated wrappers import cSysModel by short name at module load time.
+sys.modules.setdefault("cSysModel", _cSysModel)
+
+# Register custom Message/Recorder bindings before loading SWIG module wrappers.
+# Without this, plugin output messages expose only a bare SwigPyObject and
+# lack methods such as recorder().
+from . import messaging  # noqa: F401
+from . import permanentMagnet  # noqa: F401
+from . import hysteresisRods  # noqa: F401
+
+__all__ = ["hysteresisRods", "permanentMagnet", "messaging"]
+]=])
 
 # permanentMagnet — C++ DynamicEffector that applies a permanent dipole torque.
 bsk_add_swig_module(

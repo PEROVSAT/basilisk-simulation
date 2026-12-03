@@ -204,6 +204,33 @@ def _skew(vectors: np.ndarray) -> np.ndarray:
     return skew
 
 
+def body_sun_direction(
+    r_bn_n: np.ndarray,
+    sigma_bn: np.ndarray,
+    r_sun_n: np.ndarray,
+) -> np.ndarray:
+    """Unit vector from the spacecraft toward the Sun, in the body frame.
+
+    ``r_bn_n``, ``sigma_bn``, and ``r_sun_n`` are ``(N, 3)``. Returns ``(N, 3)``.
+    Raises ``ValueError`` when any Sun-spacecraft distance is non-positive or
+    non-finite. The vector is not folded by eclipse: eclipse is a separate
+    visibility, not a change in the Sun's direction.
+    """
+
+    r_bn = np.asarray(r_bn_n, dtype=np.float64)
+    sigma = np.asarray(sigma_bn, dtype=np.float64)
+    r_sun = np.asarray(r_sun_n, dtype=np.float64)
+    distance = _distance(r_bn, r_sun)
+    bad = ~np.isfinite(distance) | (distance <= 0.0)
+    if np.any(bad):
+        raise ValueError(
+            "Sun-spacecraft distance must be finite and positive; "
+            f"{int(np.count_nonzero(bad))} of {r_bn.shape[0]} samples are not"
+        )
+    s_hat_n = (r_sun - r_bn) / distance[:, None]
+    return np.einsum("nij,nj->ni", mrp_to_dcm(sigma), s_hat_n)
+
+
 def _cosine_and_flux(
     r_bn_n: np.ndarray,
     sigma_bn: np.ndarray,
@@ -216,8 +243,7 @@ def _cosine_and_flux(
     follows ``FACE_NORMALS``.
     """
 
-    s_hat_n = (r_sun_n - r_bn_n) / distance_m[:, None]
-    s_hat_b = np.einsum("nij,nj->ni", mrp_to_dcm(sigma_bn), s_hat_n)
+    s_hat_b = body_sun_direction(r_bn_n, sigma_bn, r_sun_n)
     cosine = np.clip(s_hat_b @ _NORMALS.T, 0.0, 1.0)
     flux = SOLAR_FLUX_EARTH_W_M2 * (AU_M / distance_m) ** 2
     return cosine, flux

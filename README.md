@@ -20,7 +20,7 @@ C++ plugins implement the permanent magnet and hysteresis rods.
 | [perovsat/status.py](perovsat/status.py) | Live spacecraft status snapshot writer. |
 | [perovsat/hitl/](perovsat/hitl) | Non-blocking HITL bridge TCP client (`BridgeClient`) and `ImuStimulusModel`. |
 | [watcher.py](watcher.py) | Live telemetry watcher. |
-| [experiments/](experiments) | Example runs and shared plots. |
+| [runners/](runners) | Simulation and flatsat runners, plus shared plots. |
 | [ExternalModules/](ExternalModules) | Permanent-magnet and hysteresis-rod plugins. |
 
 Rod equations are in [ExternalModules/hysteresisRods/README.md](ExternalModules/hysteresisRods/README.md).
@@ -33,7 +33,7 @@ From the repository root, with Docker running:
 ```bash
 make smoke
 make test
-make run SCRIPT=experiments/power/run.py
+make run SCRIPT=runners/power/run.py
 ```
 
-`make run SCRIPT=...` executes any experiment script.
+`make run SCRIPT=...` executes any runner script.

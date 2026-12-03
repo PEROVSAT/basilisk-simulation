@@ -26,6 +26,7 @@ from perovsat.data import (
     PmacData,
     PowerData,
     RodData,
+    SunData,
 )
 from perovsat.observations.faces import compute_face_series
 from perovsat.observations.imu import extract_imu_series
@@ -209,6 +210,21 @@ def record_power(sim: Any, *, every_s: float = 1.0) -> RecordHandle[PowerData]:
     return RecordHandle(_read)
 
 
+def record_sun(sim: Any, *, every_s: float = 1.0) -> RecordHandle[SunData]:
+    """Record the inertial Sun position used for illumination geometry."""
+    period = _period_ns(sim, every_s)
+    signals = sim.signals
+    if signals.sun_state is None:
+        raise ValueError("sun recording requires signals.sun_state")
+    sun = sim.record(signals.sun_state, period)
+
+    def _read() -> SunData:
+        times_s = _times_ns(sun).astype(np.float64) * 1e-9
+        return SunData(times_s, _vec(sun.PositionVector))
+
+    return RecordHandle(_read)
+
+
 def record_faces(sim: Any, *, every_s: float = 1.0) -> RecordHandle[FacesData]:
     """Record per-face solar illumination and irradiance."""
     period = _period_ns(sim, every_s)
@@ -274,6 +290,7 @@ __all__ = [
     "PowerData",
     "RecordHandle",
     "RodData",
+    "SunData",
     "record_attitude",
     "record_eclipse",
     "record_faces",
@@ -281,4 +298,5 @@ __all__ = [
     "record_mag",
     "record_pmac",
     "record_power",
+    "record_sun",
 ]

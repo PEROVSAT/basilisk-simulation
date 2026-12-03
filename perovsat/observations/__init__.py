@@ -1,7 +1,8 @@
 """Read-only observations shared by recordings, Vizard, and the HITL bridge.
 
-Face illumination and IMU truth live here, in pure Python and NumPy, so either
-can be checked on a laptop that does not have Basilisk installed.
+Face illumination, payload sun angles, and IMU truth live here, in pure
+Python and NumPy, so they can be checked on a laptop that does not have
+Basilisk installed.
 """
 
 from perovsat.observations.faces import (
